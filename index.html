@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mincarta · Jataware</title>
+<meta name="description" content="Mincarta is reserved for upcoming work from Jataware.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&family=Expletus+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#182231; --sheet:#1C2738; --line:#33435C; --text:#E8EEF6; --text-2:#C3CFDF; --muted:#93A3BA;
+    --select:#5BC8F5; --select-hover:#8FDBFA; --contour:#4F7CC4; --grid:#8FB0DC;
+    --heading:"Expletus Sans","Segoe UI",sans-serif; --body:"B612","Segoe UI",system-ui,sans-serif; --mono:"B612 Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden}
+  #terrain{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+  body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(ellipse 70% 60% at 30% 55%,rgba(24,34,49,.92) 0%,rgba(24,34,49,.6) 55%,rgba(24,34,49,.15) 100%)}
+  header,main,footer{position:relative;z-index:1}
+  header{display:flex;align-items:center;justify-content:space-between;padding:20px 40px}
+  .logo-link{display:flex;align-items:center;gap:14px;color:var(--text);text-decoration:none}
+  .logo-link img{height:30px;width:auto}
+  .logo-link span{font-family:var(--heading);font-size:1.2rem;font-weight:500}
+  .cta{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text);text-decoration:none;border:1px solid var(--line);padding:9px 16px;background:rgba(28,39,56,.6);transition:border-color .2s,color .2s}
+  .cta:hover{border-color:var(--select);color:var(--select)}
+  main{flex:1;display:flex;align-items:center;padding:40px}
+  .inner{max-width:1120px;width:100%;margin:0 auto}
+  .label{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--select);display:flex;align-items:center;gap:12px}
+  .label::before{content:"";width:8px;height:8px;border:1px solid var(--select);transform:rotate(45deg)}
+  h1{font-family:var(--heading);font-weight:500;font-size:clamp(2.5rem,5.5vw,4.25rem);line-height:1.08;letter-spacing:-.01em;margin:22px 0 22px;max-width:15ch}
+  .lead{font-size:1.125rem;color:var(--text-2);max-width:36rem}
+  .meta{margin-top:44px;display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);width:fit-content;background:rgba(28,39,56,.55);backdrop-filter:blur(2px)}
+  .meta div{padding:14px 22px;border-right:1px solid var(--line)}
+  .meta div:last-child{border-right:0}
+  .meta dt{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .meta dd{font-family:var(--mono);font-size:.9rem;color:var(--text);margin-top:2px}
+  .meta a{color:var(--select);text-decoration:none}
+  .meta a:hover{color:var(--select-hover)}
+  .status{display:inline-flex;align-items:center;gap:8px}
+  .status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--select);box-shadow:0 0 0 0 rgba(91,200,245,.6);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(91,200,245,.55)}70%{box-shadow:0 0 0 9px rgba(91,200,245,0)}100%{box-shadow:0 0 0 0 rgba(91,200,245,0)}}
+  footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 40px;border-top:1px solid rgba(51,67,92,.7);font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;color:var(--muted)}
+  #coords{font-variant-numeric:tabular-nums}
+  @media (max-width:640px){header,main,footer{padding-left:22px;padding-right:22px}.meta div{border-right:0;border-bottom:1px solid var(--line);width:100%}.meta div:last-child{border-bottom:0}#coords{display:none}}
+  @media (prefers-reduced-motion:reduce){.status::before{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="terrain" aria-hidden="true"></canvas>
+
+<header>
+  <a class="logo-link" href="https://jataware.com/"><img src="img/jataware-glyph.png" alt="Jataware"><span>Jataware</span></a>
+  <a class="cta" href="https://jataware.com/">Jataware.com</a>
+</header>
+
+<main>
+  <div class="inner">
+    <div class="label">Mincarta</div>
+    <h1>New ground is being surveyed.</h1>
+    <p class="lead">This domain is reserved for upcoming work from Jataware. In the meantime, learn about what we build at jataware.com.</p>
+    <dl class="meta">
+      <div><dt>Status</dt><dd class="status">Reserved</dd></div>
+      <div><dt>Operator</dt><dd>Jataware</dd></div>
+      <div><dt>More</dt><dd><a href="https://jataware.com/">jataware.com →</a></dd></div>
+    </dl>
+  </div>
+</main>
+
+<footer>
+  <span>&copy; <span id="yr">2026</span> Jataware · Washington, DC</span>
+  <span id="coords">38.9072° N, 77.0369° W</span>
+</footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+// faint contour terrain in the Jataware contour/grid blues
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=rng(1729),N=256,G=new Float32Array(N*N);for(let i=0;i<N*N;i++)G[i]=R();
+const sm=t=>t*t*(3-2*t);
+function vn(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,X=xi&255,Y=yi&255,X1=(X+1)&255,Y1=(Y+1)&255,a=G[Y*N+X],b=G[Y*N+X1],c=G[Y1*N+X],d=G[Y1*N+X1],u=sm(xf),w=sm(yf);return a+(b-a)*u+(c-a)*w+(a-b-c+d)*u*w}
+function fbm(x,y){let f=0,amp=.55,fr=1;for(let o=0;o<4;o++){f+=amp*vn(x*fr+o*31.7,y*fr-o*12.9);amp*=.45;fr*=2.02}return f}
+const cv=document.getElementById('terrain'),cx=cv.getContext('2d');
+function draw(){
+  const dpr=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  cx.clearRect(0,0,W,H);
+  // survey grid
+  cx.strokeStyle='rgba(143,176,220,.06)';cx.lineWidth=1;cx.beginPath();
+  for(let x=0;x<W;x+=80){cx.moveTo(x+.5,0);cx.lineTo(x+.5,H)}for(let y=0;y<H;y+=80){cx.moveTo(0,y+.5);cx.lineTo(W,y+.5)}cx.stroke();
+  const st=8,cols=Math.ceil(W/st)+1,rows=Math.ceil(H/st)+1,F=new Float32Array(cols*rows);let lo=1e9,hi=-1e9;
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const v=fbm(i*st/420,j*st/420);F[j*cols+i]=v;lo=Math.min(lo,v);hi=Math.max(hi,v)}
+  const L=20;
+  for(let k=1;k<L;k++){
+    const lev=lo+(hi-lo)*k/L,idx=k%5===0;cx.beginPath();
+    for(let j=0;j<rows-1;j++)for(let i=0;i<cols-1;i++){
+      const a=F[j*cols+i],b=F[j*cols+i+1],c=F[(j+1)*cols+i+1],d=F[(j+1)*cols+i],id=(a>lev)<<3|(b>lev)<<2|(c>lev)<<1|(d>lev);
+      if(id===0||id===15)continue;const x=i*st,y=j*st;
+      const T=[x+st*(lev-a)/(b-a),y],Rr=[x+st,y+st*(lev-b)/(c-b)],B=[x+st*(lev-d)/(c-d),y+st],Lf=[x,y+st*(lev-a)/(d-a)];
+      const s=(p,q)=>{cx.moveTo(p[0],p[1]);cx.lineTo(q[0],q[1])};
+      switch(id){case 1:case 14:s(Lf,B);break;case 2:case 13:s(B,Rr);break;case 3:case 12:s(Lf,Rr);break;case 4:case 11:s(T,Rr);break;
+        case 6:case 9:s(T,B);break;case 7:case 8:s(Lf,T);break;case 5:s(Lf,T);s(B,Rr);break;case 10:s(T,Rr);s(Lf,B);break}
+    }
+    cx.strokeStyle=idx?'rgba(91,200,245,.38)':'rgba(79,124,196,.32)';cx.lineWidth=idx?1.2:.8;cx.stroke();
+  }
+}
+let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(draw,120)});draw();
+// cursor position readout in the footer, like a map frame
+const co=document.getElementById('coords');
+addEventListener('mousemove',e=>{const lat=38.95-(e.clientY/innerHeight)*.09,lon=-77.09+(e.clientX/innerWidth)*.11;
+  co.textContent=`${lat.toFixed(4)}° N, ${Math.abs(lon).toFixed(4)}° W`});
+</script>
+</body>
+</html>
